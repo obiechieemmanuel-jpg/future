@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Ugobest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="admin-header fade-in">
+  <h1>📊 Ugobest Admin Dashboard</h1>
+  <button class="btn" onclick="logout()">Logout</button>
+</header>
+
+<main class="admin-container fade-in">
+
+  <section class="admin-section">
+    <h2>Admin Status</h2>
+    <p>Logged in successfully</p>
+  </section>
+
+  <section class="admin-section">
+  <h2>📱 Stock Control</h2>
+
+  <input id="productId" placeholder="Product ID (e.g iphone_13)">
+  <input id="productQty" type="number" placeholder="Stock quantity">
+
+  <button class="btn primary-btn" onclick="updateStock()">Update Stock</button>
+
+  <p id="stock-message"></p>
+</section>
+
+<section class="admin-section">
+  <h2>📊 Current Stock</h2>
+  <div id="stockList"></div>
+</section>
+<script>
+function updateStock() {
+  const id = document.getElementById("productId").value.trim();
+  const qty = Number(document.getElementById("productQty").value);
+  const msg = document.getElementById("stock-message");
+
+  if (!id || qty < 0) {
+    msg.textContent = "❌ Invalid input";
+    msg.style.color = "red";
+    return;
+  }
+
+  localStorage.setItem(`stock_${id}`, qty);
+
+  msg.textContent = `✅ Stock for "${id}" set to ${qty}`;
+  msg.style.color = "green";
+
+  renderStock();
+}
+
+function renderStock() {
+  const stockList = document.getElementById("stockList");
+  stockList.innerHTML = "";
+
+  let hasStock = false;
+
+  for (let key in localStorage) {
+    if (key.startsWith("stock_")) {
+      hasStock = true;
+      const product = key.replace("stock_", "");
+      const qty = localStorage.getItem(key);
+
+      const div = document.createElement("div");
+      div.className = "order-card";
+      div.innerHTML = `<strong>${product}</strong> — Stock: ${qty}`;
+
+      stockList.appendChild(div);
+    }
+  }
+
+  if (!hasStock) stockList.textContent = "No stock added yet";
+}
+
+renderStock();
+</script>
+
+
+</body>
+</html>

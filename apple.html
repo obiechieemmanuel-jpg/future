@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Products | Ugobest Phone Plug</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button id="themeToggle">🌙</button>
+
+<!-- HEADER -->
+<header>
+  <h1>Ugobest Phone Plug</h1>
+  <p>Your Trusted Destination for Premium Apple Devices in Ibusa and Beyond</p>
+  <p><strong>About Us:</strong> We specialize in brand-new and certified pre-owned Apple devices, including iPhones, iPads, MacBooks, AirPods, Apple Watches, and accessories. Nationwide delivery and customer satisfaction guaranteed.</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+  <select id="brandSelect" onchange="goToBrandPage()">
+    <option value="">-- Choose a Brand --</option>
+    <option value="index.html">Home</option>
+    <option value="samsung.html">Samsung</option>
+    <option value="tecno.html">Tecno</option>
+    <option value="oppo.html">Oppo</option>
+    <option value="vivo.html">Vivo</option>
+    <option value="huawei.html">Huawei</option>
+    <option value="googlepixel.html">Google Pixel</option>
+    <option value="oneplus.html">OnePlus</option>
+  </select>
+</nav>
+
+<hr>
+
+<main>
+<h2>Apple Products Catalog</h2>
+<p>Choose storage, color, and quantity before adding to cart.</p>
+
+<!-- PRODUCT CARDS -->
+<div class="product-card">
+  <img src="./images/iphone-15-pro-max.png" alt="iPhone 15 Pro Max" width="150">
+  <h3>iPhone 15 Pro Max</h3>
+  <p>256GB – ₦600,000<br>512GB – ₦785,000</p>
+  <label>Color:</label>
+  <select id="color-iphone15">
+    <option value="Space Black">Space Black 🖤</option>
+    <option value="Silver">Silver ⚪</option>
+    <option value="Gold">Gold 🟡</option>
+    <option value="Deep Purple">Deep Purple 🟣</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-iphone15-256" value="1" min="1">
+  <button onclick="addToCart('iPhone 15 Pro Max 256GB', 600000, document.getElementById('color-iphone15').value, Number(document.getElementById('qty-iphone15-256').value))">Add 256GB</button>
+  <input type="number" id="qty-iphone15-512" value="1" min="1">
+  <button onclick="addToCart('iPhone 15 Pro Max 512GB', 785000, document.getElementById('color-iphone15').value, Number(document.getElementById('qty-iphone15-512').value))">Add 512GB</button>
+</div>
+
+<!-- iPhone 14 -->
+<div class="product-card">
+  <img src="./images/iphone-14.png" alt="iPhone 14" width="150">
+  <h3>iPhone 14</h3>
+  <p>128GB – ₦400,000<br>256GB – ₦500,000</p>
+  <label>Color:</label>
+  <select id="color-iphone14">
+    <option value="Midnight">Midnight ⚫</option>
+    <option value="Starlight">Starlight ⚪</option>
+    <option value="Red">Red 🔴</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Purple">Purple 🟣</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-iphone14-128" value="1" min="1">
+  <button onclick="addToCart('iPhone 14 128GB', 400000, document.getElementById('color-iphone14').value, Number(document.getElementById('qty-iphone14-128').value))">Add 128GB</button>
+  <input type="number" id="qty-iphone14-256" value="1" min="1">
+  <button onclick="addToCart('iPhone 14 256GB', 500000, document.getElementById('color-iphone14').value, Number(document.getElementById('qty-iphone14-256').value))">Add 256GB</button>
+</div>
+
+<!-- iPhone 13 -->
+<div class="product-card">
+  <img src="./images/iphones13.png" alt="iPhone 13" width="150">
+  <h3>iPhone 13</h3>
+  <p>128GB – ₦385,000<br>256GB – ₦485,000</p>
+  <label>Color:</label>
+  <select id="color-iphone13">
+    <option value="Midnight">Midnight ⚫</option>
+    <option value="Starlight">Starlight ⚪</option>
+    <option value="Red">Red 🔴</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Pink">Pink 🩷</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-iphone13-128" value="1" min="1">
+  <button onclick="addToCart('iPhone 13 128GB', 385000, document.getElementById('color-iphone13').value, Number(document.getElementById('qty-iphone13-128').value))">Add 128GB</button>
+  <input type="number" id="qty-iphone13-256" value="1" min="1">
+  <button onclick="addToCart('iPhone 13 256GB', 485000, document.getElementById('color-iphone13').value, Number(document.getElementById('qty-iphone13-256').value))">Add 256GB</button>
+</div>
+
+<!-- iPhone 12 Promax -->
+<div class="product-card">
+  <img src="./images/iphone12-promax.png" alt="iPhone 12 Promax" width="150">
+  <h3>iPhone 12 Promax</h3>
+  <p>128GB – ₦385,000<br>256GB – ₦485,000</p>
+  <label>Color:</label>
+  <select id="color-iphone12-promax">
+    <option value="Midnight">Midnight ⚫</option>
+    <option value="Starlight">Starlight ⚪</option>
+    <option value="Red">Red 🔴</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Pink">Pink 🩷</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-iphone13-128" value="1" min="1">
+  <button onclick="addToCart('iPhone 13 128GB', 385000, document.getElementById('color-iphone13').value, Number(document.getElementById('qty-iphone13-128').value))">Add 128GB</button>
+  <input type="number" id="qty-iphone13-256" value="1" min="1">
+  <button onclick="addToCart('iPhone 13 256GB', 485000, document.getElementById('color-iphone13').value, Number(document.getElementById('qty-iphone13-256').value))">Add 256GB</button>
+</div>
+<!-- iPhone 16 -->
+<div class="product-card">
+  <img src="./images/iphone-16.png" alt="iPhone 16" width="150">
+  <h3>iPhone 16</h3>
+  <p>128GB – ₦385,000<br>256GB – ₦485,000</p>
+  <label>Color:</label>
+  <select id="color-iphone16">
+    <option value="Midnight">Midnight ⚫</option>
+    <option value="Starlight">Starlight ⚪</option>
+    <option value="Red">Red 🔴</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Pink">Pink 🩷</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-iphone16-128" value="1" min="1">
+  <button onclick="addToCart('iPhone 16 128GB', 385000, document.getElementById('color-iphone16').value, Number(document.getElementById('qty-iphone16-128').value))">Add 128GB</button>
+  <input type="number" id="qty-iphone16-256" value="1" min="1">
+  <button onclick="addToCart('iPhone 16 256GB', 485000, document.getElementById('color-iphone16').value, Number(document.getElementById('qty-iphone16-256').value))">Add 256GB</button>
+</div>
+
+
+<!-- AirPods Pro -->
+<div class="product-card">
+  <img src="./images/air-pods.png" alt="AirPods Pro" width="150">
+  <h3>AirPods Pro</h3>
+  <p>₦150,000</p>
+  <label>Color:</label>
+  <select id="color-airpods">
+    <option value="White">White ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-airpods" value="1" min="1">
+  <button onclick="addToCart('AirPods Pro', 150000, document.getElementById('color-airpods').value, Number(document.getElementById('qty-airpods').value))">Add to Cart</button>
+</div>
+
+<!-- Apple Watch Series 9 -->
+<div class="product-card">
+  <img src="./images/apple-watch.png" alt="Apple Watch Series 9" width="150">
+  <h3>Apple Watch Series 9</h3>
+  <p>41mm – ₦510,000<br>45mm – ₦650,000</p>
+  <label>Color:</label>
+  <select id="color-watch">
+    <option value="Silver">Silver ⚪</option>
+    <option value="Space Gray">Space Gray ⚫</option>
+    <option value="Gold">Gold 🟡</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-watch41" value="1" min="1">
+  <button onclick="addToCart('Apple Watch 41mm', 510000, document.getElementById('color-watch').value, Number(document.getElementById('qty-watch41').value))">Add 41mm</button>
+  <input type="number" id="qty-watch45" value="1" min="1">
+  <button onclick="addToCart('Apple Watch 45mm', 650000, document.getElementById('color-watch').value, Number(document.getElementById('qty-watch45').value))">Add 45mm</button>
+</div>
+
+<!-- MacBook Air M2 -->
+<div class="product-card">
+  <img src="./images/macbook-air.png" alt="MacBook Air M2" width="150">
+  <h3>MacBook Air M2</h3>
+  <p>256GB – ₦1,200,000<br>512GB – ₦1,450,000</p>
+  <label>Color:</label>
+  <select id="color-macbookair">
+    <option value="Silver">Silver ⚪</option>
+    <option value="Space Gray">Space Gray ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-macbookair-256" value="1" min="1">
+  <button onclick="addToCart('MacBook Air M2 256GB', 1200000, document.getElementById('color-macbookair').value, Number(document.getElementById('qty-macbookair-256').value))">Add 256GB</button>
+  <input type="number" id="qty-macbookair-512" value="1" min="1">
+  <button onclick="addToCart('MacBook Air M2 512GB', 1450000, document.getElementById('color-macbookair').value, Number(document.getElementById('qty-macbookair-512').value))">Add 512GB</button>
+</div>
+
+<!-- MacBook Pro M1 -->
+<div class="product-card">
+  <img src="./images/macbook-pro.png" alt="MacBook Pro M1" width="150">
+  <h3>MacBook Pro M1</h3>
+  <p>256GB – ₦1,500,000<br>512GB – ₦1,800,000</p>
+  <label>Color:</label>
+  <select id="color-macbookpro">
+    <option value="Silver">Silver ⚪</option>
+    <option value="Space Gray">Space Gray ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-macbookpro-256" value="1" min="1">
+  <button onclick="addToCart('MacBook Pro M1 256GB', 1500000, document.getElementById('color-macbookpro').value, Number(document.getElementById('qty-macbookpro-256').value))">Add 256GB</button>
+  <input type="number" id="qty-macbookpro-512" value="1" min="1">
+  <button onclick="addToCart('MacBook Pro M1 512GB', 1800000, document.getElementById('color-macbookpro').value, Number(document.getElementById('qty-macbookpro-512').value))">Add 512GB</button>
+</div>
+
+<!-- Repeat this pattern to add at least 30 Apple products with quantity input -->
+
+</main>
+
+<!-- CART SECTION -->
+<section id="cart">
+<h2>🛒 Your Cart</h2>
+<ul id="cart-items"></ul>
+<p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+<a href="checkout.html">Proceed to Checkout</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>
+  <a href="index.html">Home</a> |
+  <a href="samsung.html">Samsung</a> |
+  <a href="oppo.html">Oppo</a> |
+  <a href="tecno.html">Tecno</a> |
+  <a href="huawei.html">Huawei</a> |
+  <a href="googlepixel.html">Google Pixel</a> |
+  <a href="oneplus.html">OnePlus</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">WhatsApp</a>
+</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  if (select.value) window.location.href = select.value;
+}
+
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  toggle.textContent = "☀️";
+}
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  toggle.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+  localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+});
+
+window.addToCart = function(name, price, color, qty) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === `${name} (${color})`);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ name: `${name} (${color})`, price, qty });
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index}, 1)">+</button>
+      <button onclick="updateQty(${index}, -1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
+}
+
+function updateQty(index, change) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+</script>
+<footer>
+    <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+  </footer>
+</body>
+</html>

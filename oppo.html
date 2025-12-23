@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Oppo Phones | Ugobest Phone Plug</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- 🌗 THEME TOGGLE -->
+<button id="themeToggle" class="theme-toggle">🌙</button>
+
+<!-- HEADER -->
+<h1>Oppo Smartphones Collection</h1>
+<p>
+  Welcome to the Oppo section of <strong>Ugobest Phone Plug</strong> — your trusted destination
+  for original, high-performance smartphones. Since 2017, we have supplied customers with
+  carefully tested devices that deliver reliability, innovation, and excellent value.
+</p>
+
+<h2>About Oppo Smartphones</h2>
+<p>
+  Oppo is a global smartphone brand known for its sleek designs, innovative cameras,
+  and user-friendly interface. Oppo devices are perfect for photography enthusiasts,
+  tech-savvy users, and everyday smartphone users.
+</p>
+
+<p>
+  From flagship to mid-range models, Ugobest Phone Plug stocks both <strong>brand-new</strong>
+  and <strong>UK-used</strong> Oppo devices to suit different budgets and preferences.
+</p>
+
+<hr>
+
+<h2>Available Oppo Phones</h2>
+
+<!-- Oppo Reno 10 Pro -->
+<div class="product-card">
+  <img src="images/phones/oppo-reno10-pro.png" alt="Oppo Reno 10 Pro" width="150">
+  <h3>Oppo Reno 10 Pro</h3>
+  <p>256GB – ₦420,000<br>512GB – ₦550,000</p>
+  <label>Color:</label>
+  <select id="color-reno10">
+    <option value="Sunset Orange">Sunset Orange 🟠</option>
+    <option value="Glacier Blue">Glacier Blue 🔵</option>
+    <option value="Aurora Black">Aurora Black ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-reno10-256" value="1" min="1">
+  <button onclick="addToCart('Oppo Reno 10 Pro 256GB', 420000, document.getElementById('color-reno10').value, Number(document.getElementById('qty-reno10-256').value))">Add 256GB</button>
+  <input type="number" id="qty-reno10-512" value="1" min="1">
+  <button onclick="addToCart('Oppo Reno 10 Pro 512GB', 550000, document.getElementById('color-reno10').value, Number(document.getElementById('qty-reno10-512').value))">Add 512GB</button>
+</div>
+
+<!-- Oppo Find X6 -->
+<div class="product-card">
+  <img src="images/phones/oppo-find-x6.png" alt="Oppo Find X6" width="150">
+  <h3>Oppo Find X6</h3>
+  <p>256GB – ₦850,000<br>512GB – ₦1,050,000</p>
+  <label>Color:</label>
+  <select id="color-findx6">
+    <option value="Black">Black ⚫</option>
+    <option value="Silver">Silver ⚪</option>
+    <option value="Blue">Blue 🔵</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-findx6-256" value="1" min="1">
+  <button onclick="addToCart('Oppo Find X6 256GB', 850000, document.getElementById('color-findx6').value, Number(document.getElementById('qty-findx6-256').value))">Add 256GB</button>
+  <input type="number" id="qty-findx6-512" value="1" min="1">
+  <button onclick="addToCart('Oppo Find X6 512GB', 1050000, document.getElementById('color-findx6').value, Number(document.getElementById('qty-findx6-512').value))">Add 512GB</button>
+</div>
+
+<!-- Oppo A77 -->
+<div class="product-card">
+  <img src="images/phones/oppo-a77.png" alt="Oppo A77" width="150">
+  <h3>Oppo A77</h3>
+  <p>128GB – ₦175,000</p>
+  <label>Color:</label>
+  <select id="color-a77">
+    <option value="Black">Black ⚫</option>
+    <option value="Silver">Silver ⚪</option>
+    <option value="Green">Green 🟢</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-a77" value="1" min="1">
+  <button onclick="addToCart('Oppo A77 128GB', 175000, document.getElementById('color-a77').value, Number(document.getElementById('qty-a77').value))">Add to Cart</button>
+</div>
+
+<!-- Oppo F21 Pro -->
+<div class="product-card">
+  <img src="images/phones/oppo-f21-pro.png" alt="Oppo F21 Pro" width="150">
+  <h3>Oppo F21 Pro</h3>
+  <p>128GB – ₦210,000<br>256GB – ₦285,000</p>
+  <label>Color:</label>
+  <select id="color-f21">
+    <option value="Sunset Orange">Sunset Orange 🟠</option>
+    <option value="Dawn Blue">Dawn Blue 🔵</option>
+    <option value="Diamond Black">Diamond Black ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-f21-128" value="1" min="1">
+  <button onclick="addToCart('Oppo F21 Pro 128GB', 210000, document.getElementById('color-f21').value, Number(document.getElementById('qty-f21-128').value))">Add 128GB</button>
+  <input type="number" id="qty-f21-256" value="1" min="1">
+  <button onclick="addToCart('Oppo F21 Pro 256GB', 285000, document.getElementById('color-f21').value, Number(document.getElementById('qty-f21-256').value))">Add 256GB</button>
+</div>
+
+<!-- Oppo Reno 8 -->
+<div class="product-card">
+  <img src="images/phones/oppo-reno8.png" alt="Oppo Reno 8" width="150">
+  <h3>Oppo Reno 8</h3>
+  <p>128GB – ₦250,000<br>256GB – ₦310,000</p>
+  <label>Color:</label>
+  <select id="color-reno8">
+    <option value="Glacier Blue">Glacier Blue 🔵</option>
+    <option value="Sunset Gold">Sunset Gold 🟡</option>
+    <option value="Midnight Black">Midnight Black ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-reno8-128" value="1" min="1">
+  <button onclick="addToCart('Oppo Reno 8 128GB', 250000, document.getElementById('color-reno8').value, Number(document.getElementById('qty-reno8-128').value))">Add 128GB</button>
+  <input type="number" id="qty-reno8-256" value="1" min="1">
+  <button onclick="addToCart('Oppo Reno 8 256GB', 310000, document.getElementById('color-reno8').value, Number(document.getElementById('qty-reno8-256').value))">Add 256GB</button>
+</div>
+
+<hr>
+
+<!-- CART -->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+  <a href="checkout.html">Checkout</a>
+</section>
+
+<hr>
+
+<!-- NAVIGATION -->
+<div>
+  <a href="index.html">Home</a> |
+  <a href="apple.html"> Apple</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<script src="cart.js"></script>
+<script>
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  toggle.textContent = "☀️";
+}
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  const isLight = document.body.classList.contains("light");
+  toggle.textContent = isLight ? "☀️" : "🌙";
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+});
+
+window.addToCart = function(name, price, color, qty) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === `${name} (${color})`);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ name: `${name} (${color})`, price, qty });
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index}, 1)">+</button>
+      <button onclick="updateQty(${index}, -1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
+}
+
+function updateQty(index, change) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  if (select.value) window.location.href = select.value;
+}
+</script>
+
+<footer>
+  <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+</footer>
+</body>
+</html>

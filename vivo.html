@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vivo Smartphones | Ugobest Phone Plug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌗 THEME TOGGLE -->
+<button id="themeToggle" class="theme-toggle">🌙</button>
+
+<!-- HEADER -->
+<h1>Vivo Smartphones Collection</h1>
+<p>
+  Welcome to the Vivo smartphone section at <strong>Ugobest Phone Plug</strong>.
+  We provide original, high-quality Vivo phones designed for users who value
+  style, performance, and smart innovation.
+</p>
+
+<h2>About Vivo Smartphones</h2>
+<p>
+  Vivo is a globally recognized smartphone brand known for combining elegant
+  design with advanced camera technology and smooth performance. Vivo phones
+  are popular among users who love photography, stylish designs, and reliable everyday performance.
+</p>
+
+<p>
+  At Ugobest Phone Plug, we carefully select both <strong>brand-new</strong> and
+  <strong>UK-used</strong> Vivo smartphones, ensuring every device is tested,
+  verified, and ready for long-term use.
+</p>
+
+<hr>
+
+<h2>Available Vivo Phones</h2>
+
+<!-- Vivo X100 Pro -->
+<div class="product-card">
+  <img src="images/phones/vivo-x100-pro.png" alt="Vivo X100 Pro" width="150">
+  <h3>Vivo X100 Pro</h3>
+  <p>256GB – ₦750,000<br>512GB – ₦950,000</p>
+  <label>Color:</label>
+  <select id="color-x100">
+    <option value="Black">Black ⚫</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Silver">Silver ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-x100-256" value="1" min="1">
+  <button onclick="addToCart('Vivo X100 Pro 256GB', 750000, document.getElementById('color-x100').value, Number(document.getElementById('qty-x100-256').value))">Add 256GB</button>
+  <input type="number" id="qty-x100-512" value="1" min="1">
+  <button onclick="addToCart('Vivo X100 Pro 512GB', 950000, document.getElementById('color-x100').value, Number(document.getElementById('qty-x100-512').value))">Add 512GB</button>
+</div>
+
+<!-- Vivo X90 Pro -->
+<div class="product-card">
+  <img src="images/phones/vivo-x90-pro.png" alt="Vivo X90 Pro" width="150">
+  <h3>Vivo X90 Pro</h3>
+  <p>256GB – ₦650,000</p>
+  <label>Color:</label>
+  <select id="color-x90">
+    <option value="Black">Black ⚫</option>
+    <option value="White">White ⚪</option>
+    <option value="Blue">Blue 🔵</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-x90" value="1" min="1">
+  <button onclick="addToCart('Vivo X90 Pro 256GB', 650000, document.getElementById('color-x90').value, Number(document.getElementById('qty-x90').value))">Add to Cart</button>
+</div>
+
+<!-- Vivo V29 -->
+<div class="product-card">
+  <img src="images/phones/vivo-v29.png" alt="Vivo V29" width="150">
+  <h3>Vivo V29</h3>
+  <p>128GB – ₦350,000<br>256GB – ₦450,000</p>
+  <label>Color:</label>
+  <select id="color-v29">
+    <option value="Pink">Pink 🌸</option>
+    <option value="Blue">Blue 🔵</option>
+    <option value="Black">Black ⚫</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-v29-128" value="1" min="1">
+  <button onclick="addToCart('Vivo V29 128GB', 350000, document.getElementById('color-v29').value, Number(document.getElementById('qty-v29-128').value))">Add 128GB</button>
+  <input type="number" id="qty-v29-256" value="1" min="1">
+  <button onclick="addToCart('Vivo V29 256GB', 450000, document.getElementById('color-v29').value, Number(document.getElementById('qty-v29-256').value))">Add 256GB</button>
+</div>
+
+<!-- Vivo Y36 -->
+<div class="product-card">
+  <img src="images/phones/vivo-y36.png" alt="Vivo Y36" width="150">
+  <h3>Vivo Y36</h3>
+  <p>128GB – ₦220,000</p>
+  <label>Color:</label>
+  <select id="color-y36">
+    <option value="Black">Black ⚫</option>
+    <option value="Blue">Blue 🔵</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-y36" value="1" min="1">
+  <button onclick="addToCart('Vivo Y36 128GB', 220000, document.getElementById('color-y36').value, Number(document.getElementById('qty-y36').value))">Add to Cart</button>
+</div>
+
+<!-- Vivo Y20 -->
+<div class="product-card">
+  <img src="images/phones/vivo-y20.png" alt="Vivo Y20" width="150">
+  <h3>Vivo Y20</h3>
+  <p>64GB – ₦150,000</p>
+  <label>Color:</label>
+  <select id="color-y20">
+    <option value="Black">Black ⚫</option>
+    <option value="Blue">Blue 🔵</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-y20" value="1" min="1">
+  <button onclick="addToCart('Vivo Y20 64GB', 150000, document.getElementById('color-y20').value, Number(document.getElementById('qty-y20').value))">Add to Cart</button>
+</div>
+
+<hr>
+
+<!-- CART -->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+  <a href="checkout.html">Checkout</a>
+</section>
+
+<hr>
+
+<!-- BRAND SELECTION -->
+<section class="fade-in">
+  <label>Select Brand</label>
+  <select id="brandSelect" onchange="goToBrandPage()">
+    <option value="">-- Choose a brand --</option>
+    <option value="apple.html">Apple</option>
+    <option value="samsung.html">Samsung</option>
+    <option value="tecno.html">Tecno</option>
+    <option value="oppo.html">Oppo</option>
+    <option value="vivo.html">Vivo</option>
+    <option value="huawei.html">Huawei</option>
+    <option value="google-pixel.html">Google Pixel</option>
+    <option value="oneplus.html">OnePlus</option>
+  </select>
+</section>
+
+<hr>
+
+<!-- NAVIGATION -->
+<div>
+  <a href="index.html">Home</a> |
+  <a href="phones.html">All Phones</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<script src="cart.js"></script>
+<script>
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  toggle.textContent = "☀️";
+}
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  toggle.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+  localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+});
+
+window.addToCart = function(name, price, color, qty) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === `${name} (${color})`);
+  if (existing) existing.qty += qty;
+  else cart.push({name: `${name} (${color})`, price, qty});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index},1)">+</button>
+      <button onclick="updateQty(${index},-1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
+}
+
+function updateQty(index, change) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += change;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  if(select.value) window.location.href = select.value;
+}
+</script>
+
+<footer>
+  <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+</footer>
+</body>
+</html>

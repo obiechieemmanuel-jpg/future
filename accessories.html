@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phone Accessories | Ugobest Phone Plug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌗 THEME TOGGLE -->
+<button id="themeToggle" class="theme-toggle">🌙</button>
+
+<h1>Phone Accessories for 10 Popular Smartphones</h1>
+<p>
+  Enhance and protect your phone with original accessories from Ugobest Phone Plug.
+  We provide chargers, earphones, screen guards, and phone cases for all major brands.
+</p>
+
+<hr>
+
+<div id="accessories"></div>
+
+<script>
+function accessoryCard(name, price, idPrefix) {
+  return `
+  <div class="accessory-card">
+    <h3>${name}</h3>
+    <p>Price: ₦${price.toLocaleString()}</p>
+    <label>Color/Style:</label>
+    <select id="color-${idPrefix}">
+      <option value="Standard">Standard</option>
+      <option value="Black">Black ⚫</option>
+      <option value="White">White ⚪</option>
+      <option value="Blue">Blue 🔵</option>
+      <option value="Red">Red 🔴</option>
+    </select><br>
+    <label>Quantity:</label>
+    <input type="number" id="qty-${idPrefix}" value="1" min="1">
+    <button onclick="addToCart('${name}', ${price}, document.getElementById('color-${idPrefix}').value, Number(document.getElementById('qty-${idPrefix}').value))">Add to Cart</button>
+  </div>
+  <hr>
+  `;
+}
+
+const accessoriesContainer = document.getElementById('accessories');
+
+const phones = [
+  {brand:'Apple', model:'iPhone 14 Pro', id:'iphone14', price:25000},
+  {brand:'Samsung', model:'Galaxy S23', id:'galaxys23', price:22000},
+  {brand:'Tecno', model:'Camon 20', id:'camon20', price:12000},
+  {brand:'Oppo', model:'Reno 10', id:'reno10', price:18000},
+  {brand:'Vivo', model:'Vivo X100', id:'vivox100', price:15000},
+  {brand:'Huawei', model:'P60 Pro', id:'p60pro', price:20000},
+  {brand:'Google Pixel', model:'Pixel 8', id:'pixel8', price:22000},
+  {brand:'OnePlus', model:'OnePlus 12', id:'oneplus12', price:18000},
+  {brand:'Infinix', model:'Zero Ultra', id:'zeroUltra', price:14000},
+  {brand:'Realme', model:'Realme GT3', id:'realmegt3', price:16000}
+];
+
+phones.forEach(phone => {
+  accessoriesContainer.innerHTML += `<h2>${phone.brand} ${phone.model} Accessories</h2>`;
+  accessoriesContainer.innerHTML += accessoryCard(`${phone.model} Charger`, phone.price, `${phone.id}-charger`);
+  accessoriesContainer.innerHTML += accessoryCard(`${phone.model} Earphones`, phone.price, `${phone.id}-earphones`);
+  accessoriesContainer.innerHTML += accessoryCard(`${phone.model} Screen Guard`, phone.price/2, `${phone.id}-screen`);
+  accessoriesContainer.innerHTML += accessoryCard(`${phone.model} Phone Case`, phone.price/2, `${phone.id}-case`);
+});
+</script>
+
+<!-- CART -->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+  <a href="checkout.html">Checkout</a>
+</section>
+
+<hr>
+
+<!-- BRAND SELECTION -->
+<label>Select Brand</label>
+<select id="brandSelect" onchange="goToBrandPage()">
+  <option value="">-- Choose a brand --</option>
+  <option value="apple.html">Apple</option>
+  <option value="samsung.html">Samsung</option>
+  <option value="tecno.html">Tecno</option>
+  <option value="oppo.html">Oppo</option>
+  <option value="vivo.html">Vivo</option>
+  <option value="huawei.html">Huawei</option>
+  <option value="google-pixel.html">Google Pixel</option>
+  <option value="oneplus.html">OnePlus</option>
+  <option value="infinix.html">Infinix</option>
+  <option value="realme.html">Realme</option>
+</select>
+
+<hr>
+
+<!-- NAVIGATION -->
+<div>
+  <a href="index.html">Home</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<script src="cart.js"></script>
+<script>
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if(savedTheme === "light") { document.body.classList.add("light"); toggle.textContent="☀️"; }
+toggle.addEventListener("click",()=>{ document.body.classList.toggle("light"); toggle.textContent=document.body.classList.contains("light")?"☀️":"🌙"; localStorage.setItem("theme", document.body.classList.contains("light")?"light":"dark"); });
+
+window.addToCart=function(name,price,color,qty){ 
+  const cart=JSON.parse(localStorage.getItem("cart"))||[]; 
+  const existing=cart.find(item=>item.name===`${name} (${color})`);
+  if(existing) existing.qty+=qty;
+  else cart.push({name:`${name} (${color})`,price,qty});
+  localStorage.setItem("cart",JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart(){
+  const cart=JSON.parse(localStorage.getItem("cart"))||[];
+  const cartList=document.getElementById("cart-items");
+  const cartTotal=document.getElementById("cart-total");
+  cartList.innerHTML='';
+  let total=0;
+  cart.forEach((item,index)=>{
+    total+=item.price*item.qty;
+    cartList.innerHTML+=`<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index},1)">+</button>
+      <button onclick="updateQty(${index},-1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent=`₦${total.toLocaleString()}`;
+}
+
+function updateQty(index,change){
+  const cart=JSON.parse(localStorage.getItem("cart"))||[];
+  cart[index].qty+=change;
+  if(cart[index].qty<=0) cart.splice(index,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index){
+  const cart=JSON.parse(localStorage.getItem("cart"))||[];
+  cart.splice(index,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+
+function goToBrandPage(){ const select=document.getElementById("brandSelect"); if(select.value) window.location.href=select.value; }
+</script>
+
+<footer>
+  <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Ugobest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="fade-in">
+  <h1>🔐 Admin Login</h1>
+  <p>Authorized personnel only</p>
+</header>
+
+<section class="checkout-container fade-in">
+  <label>Email</label>
+  <input type="email" id="email" placeholder="admin@email.com">
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="••••••••">
+
+  <button class="btn primary-btn" id="loginBtn">Login</button>
+
+  <p id="message"></p>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYRYzVKub5QMvemu4dRB7zrnIhAnKrDQM",
+  authDomain: "my-website-dfdd5.firebaseapp.com",
+  projectId: "my-website-dfdd5",
+  storageBucket: "my-website-dfdd5.firebasestorage.app",
+  messagingSenderId: "243924988416",
+  appId: "1:243924988416:web:f8ae5d5fc8101aa62fdee5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+
+loginBtn.addEventListener("click", async () => {
+  message.textContent = "Logging in...";
+  loginBtn.disabled = true;
+
+  try {
+    const cred = await signInWithEmailAndPassword(
+      auth,
+      email.value,
+      password.value
+    );
+
+    if (!cred.user.emailVerified) {
+      message.textContent = "Please verify your email.";
+      loginBtn.disabled = false;
+      return;
+    }
+
+    /* ✅ IMPORTANT LINE */
+    localStorage.setItem("adminLoggedIn", "true");
+
+    window.location.href = "admin-dash.html";
+
+  } catch (err) {
+    message.textContent = err.message;
+    loginBtn.disabled = false;
+  }
+});
+
+</script>
+
+</body>
+</html>

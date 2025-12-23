@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | Ugobest Phone Plug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  <!-- ORDER SUMMARY -->
+  <div class="order-summary">
+    <h2>🛒 Order Summary</h2>
+    <ul id="checkout-items"></ul>
+    <p class="total">
+      <strong>Total:</strong> <span id="checkout-total">₦0</span>
+    </p>
+  </div>
+
+  <!-- CUSTOMER DETAILS -->
+  <form class="checkout-form" id="orderForm">
+    <h2>Customer Details</h2>
+
+    <label for="custName">Full Name</label>
+    <input type="text" id="custName" required>
+
+    <label for="custEmail">Email</label>
+    <input type="email" id="custEmail" required>
+
+    <label for="custPhone">Phone</label>
+    <input type="tel" id="custPhone" required
+           placeholder="+2341234567890"
+           pattern="^\+234\d{10}$"
+           title="Enter a valid Nigerian phone number starting with +234">
+
+    <label>Delivery Option</label><br>
+    <label><input type="radio" name="deliveryOption" value="pickup" checked> Pick-up</label>
+    <label><input type="radio" name="deliveryOption" value="home"> Home Delivery</label>
+
+    <label for="custAddress">Delivery Address (required if Home Delivery)</label>
+    <textarea id="custAddress" placeholder="Enter your delivery address"></textarea>
+
+    <button type="submit" id="confirmBtn" disabled>Confirm Order</button>
+  </form>
+
+  <!-- PAYMENT SECTION -->
+  <section class="payment-section">
+    <h2>💳 Payment Options</h2>
+    <p>Select your preferred payment method:</p>
+    <div class="payment-options">
+      <label style="display:inline-block; padding:10px 20px; border:1px solid #ccc; border-radius:5px; margin-right:10px; cursor:pointer;">
+        <input type="radio" name="payment" value="visa" checked style="display:none;">
+        <span>💳 Visa</span>
+      </label>
+
+      <label style="display:inline-block; padding:10px 20px; border:1px solid #ccc; border-radius:5px; margin-right:10px; cursor:pointer;">
+        <input type="radio" name="payment" value="mastercard" style="display:none;">
+        <span>💳 Mastercard</span>
+      </label>
+
+      <label style="display:inline-block; padding:10px 20px; border:1px solid #ccc; border-radius:5px; cursor:pointer;">
+        <input type="radio" name="payment" value="paypal" style="display:none;">
+        <span>💰 PayPal</span>
+      </label>
+    </div>
+
+    <!-- Card input fields (Visa/Mastercard) -->
+    <div class="card-details" id="cardInputs">
+      <label for="cardName">Cardholder Name</label>
+      <input type="text" id="cardName" placeholder="John Doe">
+
+      <label for="cardNumber">Card Number</label>
+      <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+
+      <label for="cardExpiry">Expiry Date</label>
+      <input type="text" id="cardExpiry" placeholder="MM/YY">
+
+      <label for="cardCvv">CVV</label>
+      <input type="password" id="cardCvv" placeholder="123">
+
+      <button type="button" id="payBtn">Pay Now</button>
+      <p id="paymentMessage"></p>
+    </div>
+  </section>
+
+  <a href="index.html" class="back-link">← Back to shop</a>
+</div>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("t4yIVAeJptT5bjvu9");
+</script>
+
+<script>
+// ===== CART =====
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const itemsList = document.getElementById("checkout-items");
+const totalSpan = document.getElementById("checkout-total");
+const confirmBtn = document.getElementById("confirmBtn");
+const payBtn = document.getElementById("payBtn");
+const cardInputs = document.getElementById("cardInputs");
+
+function renderCheckout() {
+  let total = 0;
+  itemsList.innerHTML = "";
+  if (!cart.length) {
+    itemsList.innerHTML = "<li>Your cart is empty</li>";
+    totalSpan.textContent = "₦0";
+    return;
+  }
+  cart.forEach(item => {
+    const sum = item.price * item.qty;
+    total += sum;
+    itemsList.innerHTML += `<li>${item.name} × ${item.qty} — ₦${sum.toLocaleString()}</li>`;
+  });
+  totalSpan.textContent = "₦" + total.toLocaleString();
+}
+renderCheckout();
+
+// ===== ORDER NUMBER =====
+function generateOrderNumber() {
+  const d = new Date();
+  return `UGO-${d.getFullYear()}${d.getMonth()+1}${d.getDate()}-${Math.floor(1000 + Math.random()*9000)}`;
+}
+
+// ===== LUHN CHECK =====
+function luhnCheck(cardNumber) {
+  const digits = cardNumber.replace(/\D/g, '').split('').reverse().map(d => parseInt(d));
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++) {
+    let val = digits[i];
+    if (i % 2 === 1) {
+      val *= 2;
+      if (val > 9) val -= 9;
+    }
+    sum += val;
+  }
+  return sum % 10 === 0;
+}
+
+// ===== PAYMENT OPTION SELECTION =====
+const paymentLabels = document.querySelectorAll(".payment-options label");
+paymentLabels.forEach(label => {
+  label.addEventListener("click", () => {
+    paymentLabels.forEach(l => l.style.borderColor = "#ccc");
+    label.style.borderColor = "#4CAF50";
+
+    const selected = label.querySelector('input[name="payment"]').value;
+    if(selected === "paypal") {
+      cardInputs.style.display = "none";
+      confirmBtn.disabled = false; // allow confirm after PayPal redirect
+      window.open("https://www.paypal.com/checkoutnow", "_blank"); // redirect to PayPal
+      document.getElementById("paymentMessage").textContent = "Complete your payment in PayPal, then confirm your order.";
+      document.getElementById("paymentMessage").style.color = "blue";
+    } else {
+      cardInputs.style.display = "block";
+      confirmBtn.disabled = true;
+      document.getElementById("paymentMessage").textContent = "";
+    }
+  });
+});
+
+// ===== PROCESS CARD PAYMENT =====
+payBtn.addEventListener("click", function() {
+  const name = document.getElementById("cardName").value.trim();
+  const number = document.getElementById("cardNumber").value.trim();
+  const expiry = document.getElementById("cardExpiry").value.trim();
+  const cvv = document.getElementById("cardCvv").value.trim();
+  const messageEl = document.getElementById("paymentMessage");
+
+  payBtn.textContent = "Processing...";
+  payBtn.disabled = true;
+
+  if (!name || !number || !expiry || !cvv) {
+    messageEl.textContent = "Please fill all card details.";
+    messageEl.style.color = "red";
+    payBtn.textContent = "Pay Now";
+    payBtn.disabled = false;
+    return;
+  }
+
+  if (!/^\d{13,19}$/.test(number.replace(/\s/g, '')) || !luhnCheck(number)) {
+    messageEl.textContent = "Invalid card number.";
+    messageEl.style.color = "red";
+    payBtn.textContent = "Pay Now";
+    payBtn.disabled = false;
+    return;
+  }
+
+  if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+    messageEl.textContent = "Invalid expiry format. Use MM/YY.";
+    messageEl.style.color = "red";
+    payBtn.textContent = "Pay Now";
+    payBtn.disabled = false;
+    return;
+  }
+
+  if (!/^\d{3,4}$/.test(cvv)) {
+    messageEl.textContent = "Invalid CVV.";
+    messageEl.style.color = "red";
+    payBtn.textContent = "Pay Now";
+    payBtn.disabled = false;
+    return;
+  }
+
+  messageEl.textContent = "Payment successful! ✅ You can now confirm your order.";
+  messageEl.style.color = "green";
+  payBtn.textContent = "Pay Now";
+  payBtn.disabled = false;
+
+  confirmBtn.disabled = false;
+});
+
+// ===== CONFIRM ORDER =====
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!cart.length) return alert("Cart is empty");
+
+  const phone = document.getElementById("custPhone").value.trim();
+  const phonePattern = /^\+234\d{10}$/;
+  if (!phonePattern.test(phone)) {
+    alert("Please enter a valid Nigerian phone number starting with +234 followed by 10 digits.");
+    return;
+  }
+
+  const deliveryOption = document.querySelector('input[name="deliveryOption"]:checked').value;
+  const address = document.getElementById("custAddress").value.trim();
+  if (deliveryOption === "home" && !address) {
+    alert("Delivery address is required for Home Delivery.");
+    return;
+  }
+
+  confirmBtn.textContent = "Processing...";
+  confirmBtn.disabled = true;
+
+  let itemsText = "";
+  let total = 0;
+  cart.forEach(i => {
+    const sum = i.price * i.qty;
+    total += sum;
+    itemsText += `${i.name} × ${i.qty} — ₦${sum.toLocaleString()}\n`;
+  });
+
+  const orderNumber = generateOrderNumber();
+  const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
+
+  const invoice = {
+    orderNumber,
+    name: document.getElementById("custName").value,
+    email: document.getElementById("custEmail").value,
+    phone,
+    deliveryOption,
+    paymentMethod: selectedPayment,
+    address: deliveryOption === "home" ? address : "Pick-up",
+    items: itemsText,
+    total: "₦" + total.toLocaleString(),
+    date: new Date().toLocaleString()
+  };
+
+  localStorage.setItem("invoice", JSON.stringify(invoice));
+
+  emailjs.send("ugobest_orders", "template_lyk3akp", {
+    customer_name: invoice.name,
+    customer_email: invoice.email,
+    delivery_option: invoice.deliveryOption,
+    delivery_address: invoice.address,
+    payment_method: invoice.paymentMethod,
+    order_items: itemsText,
+    order_total: invoice.total,
+    order_number: orderNumber
+  }).then(() => {
+    localStorage.removeItem("cart");
+    window.location.href = "sucess.html";
+  }).catch(err => {
+    console.error(err);
+    alert("Email failed");
+    confirmBtn.textContent = "Confirm Order";
+    confirmBtn.disabled = false;
+  });
+});
+</script>
+
+</body>
+</html>

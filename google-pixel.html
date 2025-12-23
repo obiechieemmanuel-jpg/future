@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google Pixel | Ugobest Phone Plug</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button id="themeToggle">🌙</button>
+
+<!-- HERO SECTION -->
+<h1>Ugobest Phone Plug</h1>
+<p>
+  Your trusted destination for premium smartphones, laptops, and mobile accessories.
+  We bring you powerful devices that match your lifestyle, budget, and everyday needs.
+</p>
+
+<!-- ABOUT US -->
+<p>
+  From brand-new and UK-used smartphones to laptops and essential phone accessories,
+  every product we sell is carefully tested, verified, and selected for durability
+  and performance.
+</p>
+
+<!-- DELIVERY -->
+<h2>Nationwide Delivery</h2>
+<p>
+  No matter where you are in Nigeria, we deliver straight to your doorstep.
+  Our delivery process is fast, safe, and reliable, ensuring your device arrives
+  in perfect condition.
+</p>
+
+<!-- TRUST MESSAGE -->
+<h2>Our Promise</h2>
+<p>
+  At Ugobest Phone Plug, customer satisfaction is not just a promise — it is our standard.
+  We stand behind every product we sell and support our customers before and after purchase.
+</p>
+
+<!-- CALL TO ACTION -->
+<p>
+  Browse our collections, compare models, and shop confidently knowing you’re buying
+  from a brand that values quality, honesty, and long-term relationships.
+</p>
+<strong>Ugobest Phone Plug — Powering Your Digital Lifestyle.</strong>
+
+<!-- BRAND DROPDOWN -->
+<select id="brandSelect" onchange="goToBrandPage()">
+  <option value="">-- Choose a brand --</option>
+  <option value="index.html">Home</option>
+  <option value="samsung.html">Samsung</option>
+  <option value="tecno.html">Tecno</option>
+  <option value="oppo.html">Oppo</option>
+  <option value="vivo.html">Vivo</option>
+  <option value="huawei.html">Huawei</option>
+  <option value="googlepixel.html">Google Pixel</option>
+  <option value="oneplus.html">OnePlus</option>
+</select>
+
+<hr>
+
+<main>
+<h2>Google Pixel Products</h2>
+<p>Choose storage, color, and quantity before adding to cart.</p>
+
+<!-- Pixel 8 Pro -->
+<div class="product-card">
+  <img src="./images/pixel-8-pro.png" alt="Google Pixel 8 Pro" width="150">
+  <h3>Google Pixel 8 Pro</h3>
+  <p>128GB – ₦420,000<br>256GB – ₦520,000</p>
+  <label>Color:</label>
+  <select id="color-pixel8pro">
+    <option value="Obsidian">Obsidian ⚫</option>
+    <option value="Porcelain">Porcelain ⚪</option>
+    <option value="Hazel">Hazel 🟤</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-pixel8pro-128" value="1" min="1">
+  <button onclick="addToCart('Pixel 8 Pro 128GB', 420000, document.getElementById('color-pixel8pro').value, Number(document.getElementById('qty-pixel8pro-128').value))">Add 128GB</button>
+  <input type="number" id="qty-pixel8pro-256" value="1" min="1">
+  <button onclick="addToCart('Pixel 8 Pro 256GB', 520000, document.getElementById('color-pixel8pro').value, Number(document.getElementById('qty-pixel8pro-256').value))">Add 256GB</button>
+</div>
+
+<!-- Pixel 8 -->
+<div class="product-card">
+  <img src="./images/pixel-8.png" alt="Google Pixel 8" width="150">
+  <h3>Google Pixel 8</h3>
+  <p>128GB – ₦360,000<br>256GB – ₦450,000</p>
+  <label>Color:</label>
+  <select id="color-pixel8">
+    <option value="Obsidian">Obsidian ⚫</option>
+    <option value="Porcelain">Porcelain ⚪</option>
+    <option value="Seafoam">Seafoam 🟢</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-pixel8-128" value="1" min="1">
+  <button onclick="addToCart('Pixel 8 128GB', 360000, document.getElementById('color-pixel8').value, Number(document.getElementById('qty-pixel8-128').value))">Add 128GB</button>
+  <input type="number" id="qty-pixel8-256" value="1" min="1">
+  <button onclick="addToCart('Pixel 8 256GB', 450000, document.getElementById('color-pixel8').value, Number(document.getElementById('qty-pixel8-256').value))">Add 256GB</button>
+</div>
+
+<!-- Pixel 7 Pro -->
+<div class="product-card">
+  <img src="./images/pixel-7-pro.png" alt="Google Pixel 7 Pro" width="150">
+  <h3>Google Pixel 7 Pro</h3>
+  <p>128GB – ₦310,000<br>256GB – ₦420,000</p>
+  <label>Color:</label>
+  <select id="color-pixel7pro">
+    <option value="Obsidian">Obsidian ⚫</option>
+    <option value="Snow">Snow ⚪</option>
+    <option value="Lemongrass">Lemongrass 🟡</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-pixel7pro-128" value="1" min="1">
+  <button onclick="addToCart('Pixel 7 Pro 128GB', 310000, document.getElementById('color-pixel7pro').value, Number(document.getElementById('qty-pixel7pro-128').value))">Add 128GB</button>
+  <input type="number" id="qty-pixel7pro-256" value="1" min="1">
+  <button onclick="addToCart('Pixel 7 Pro 256GB', 420000, document.getElementById('color-pixel7pro').value, Number(document.getElementById('qty-pixel7pro-256').value))">Add 256GB</button>
+</div>
+
+<!-- Pixel Buds Pro -->
+<div class="product-card">
+  <img src="./images/pixel-buds-pro.png" alt="Google Pixel Buds Pro" width="150">
+  <h3>Pixel Buds Pro</h3>
+  <p>₦80,000</p>
+  <label>Color:</label>
+  <select id="color-buds">
+    <option value="Charcoal">Charcoal ⚫</option>
+    <option value="Coral">Coral 🟥</option>
+    <option value="Fog">Fog ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-buds" value="1" min="1">
+  <button onclick="addToCart('Pixel Buds Pro', 80000, document.getElementById('color-buds').value, Number(document.getElementById('qty-buds').value))">Add to Cart</button>
+</div>
+
+<!-- Pixel Watch -->
+<div class="product-card">
+  <img src="./images/pixel-watch.png" alt="Pixel Watch" width="150">
+  <h3>Pixel Watch</h3>
+  <p>40mm – ₦120,000<br>44mm – ₦150,000</p>
+  <label>Color:</label>
+  <select id="color-pixelwatch">
+    <option value="Obsidian">Obsidian ⚫</option>
+    <option value="Platinum">Platinum ⚪</option>
+    <option value="Gold">Gold 🟡</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-pixelwatch-40" value="1" min="1">
+  <button onclick="addToCart('Pixel Watch 40mm', 120000, document.getElementById('color-pixelwatch').value, Number(document.getElementById('qty-pixelwatch-40').value))">Add 40mm</button>
+  <input type="number" id="qty-pixelwatch-44" value="1" min="1">
+  <button onclick="addToCart('Pixel Watch 44mm', 150000, document.getElementById('color-pixelwatch').value, Number(document.getElementById('qty-pixelwatch-44').value))">Add 44mm</button>
+</div>
+
+</main>
+
+<!-- CART SECTION -->
+<section id="cart">
+<h2>🛒 Your Cart</h2>
+<ul id="cart-items"></ul>
+<p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+<a href="checkout.html">Proceed to Checkout</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>
+  <a href="index.html">Home</a> |
+  <a href="samsung.html">Samsung</a> |
+  <a href="oppo.html">Oppo</a> |
+  <a href="tecno.html">Tecno</a> |
+  <a href="huawei.html">Huawei</a> |
+  <a href="googlepixel.html">Google Pixel</a> |
+  <a href="oneplus.html">OnePlus</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">WhatsApp</a>
+</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  if (select.value) window.location.href = select.value;
+}
+
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  toggle.textContent = "☀️";
+}
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  toggle.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+  localStorage.setItem("theme", document.body.classList.contains("light") ? "light" : "dark");
+});
+
+window.addToCart = function(name, price, color, qty) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === `${name} (${color})`);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ name: `${name} (${color})`, price, qty });
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index}, 1)">+</button>
+      <button onclick="updateQty(${index}, -1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
+}
+
+function updateQty(index, change) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+</script>
+<footer>
+    <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+  </footer>
+</body>
+</html>

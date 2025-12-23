@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Huawei Phones | Ugobest Phone Plug</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<!-- 🌗 THEME TOGGLE -->
+<button id="themeToggle" class="theme-toggle">🌙</button>
+
+<!-- HEADER -->
+<h1>Huawei Smartphones Collection</h1>
+<p>
+  Welcome to the Huawei section of <strong>Ugobest Phone Plug</strong> — your trusted destination
+  for original, high-performance smartphones. Since 2017, we have supplied customers with
+  carefully tested devices that deliver reliability, innovation, and excellent value.
+</p>
+
+<h2>About Huawei Smartphones</h2>
+<p>
+  Huawei is a global technology powerhouse known for engineering excellence and innovation.
+  Over the years, Huawei smartphones have stood out for their professional-grade cameras,
+  long-lasting batteries, premium materials, and powerful performance.
+</p>
+
+<p>
+  From flagship devices to stylish mid-range phones, Huawei continues to serve users who value
+  durability, smart technology, and elegant design. At Ugobest Phone Plug, we stock both
+  <strong>brand-new</strong> and <strong>UK-used</strong> Huawei devices to meet different budgets.
+</p>
+
+<hr>
+
+<h2>Available Huawei Phones</h2>
+
+<!-- Huawei P60 Pro -->
+<div class="product-card">
+  <img src="images/phones/huawei-p60-pro.png" alt="Huawei P60 Pro" width="150">
+  <h3>Huawei P60 Pro</h3>
+  <p>256GB – ₦550,000<br>512GB – ₦750,000</p>
+  <label>Color:</label>
+  <select id="color-p60pro">
+    <option value="Black">Black ⚫</option>
+    <option value="White">White ⚪</option>
+    <option value="Blue">Blue 🔵</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-p60pro-256" value="1" min="1">
+  <button onclick="addToCart('Huawei P60 Pro 256GB', 550000, document.getElementById('color-p60pro').value, Number(document.getElementById('qty-p60pro-256').value))">Add 256GB</button>
+  <input type="number" id="qty-p60pro-512" value="1" min="1">
+  <button onclick="addToCart('Huawei P60 Pro 512GB', 750000, document.getElementById('color-p60pro').value, Number(document.getElementById('qty-p60pro-512').value))">Add 512GB</button>
+</div>
+
+<!-- Huawei Mate 50 Pro -->
+<div class="product-card">
+  <img src="images/phones/huawei-mate50-pro.png" alt="Huawei Mate 50 Pro" width="150">
+  <h3>Huawei Mate 50 Pro</h3>
+  <p>256GB – ₦650,000</p>
+  <label>Color:</label>
+  <select id="color-mate50pro">
+    <option value="Black">Black ⚫</option>
+    <option value="Silver">Silver ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-mate50pro" value="1" min="1">
+  <button onclick="addToCart('Huawei Mate 50 Pro 256GB', 650000, document.getElementById('color-mate50pro').value, Number(document.getElementById('qty-mate50pro').value))">Add to Cart</button>
+</div>
+
+<!-- Huawei P50 Pro -->
+<div class="product-card">
+  <img src="images/phones/huawei-p50-pro.png" alt="Huawei P50 Pro" width="150">
+  <h3>Huawei P50 Pro</h3>
+  <p>256GB – ₦500,000</p>
+  <label>Color:</label>
+  <select id="color-p50pro">
+    <option value="Black">Black ⚫</option>
+    <option value="White">White ⚪</option>
+    <option value="Gold">Gold 🟡</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-p50pro" value="1" min="1">
+  <button onclick="addToCart('Huawei P50 Pro 256GB', 500000, document.getElementById('color-p50pro').value, Number(document.getElementById('qty-p50pro').value))">Add to Cart</button>
+</div>
+
+<!-- Huawei Nova 11 -->
+<div class="product-card">
+  <img src="images/phones/huawei-nova11.png" alt="Huawei Nova 11" width="150">
+  <h3>Huawei Nova 11</h3>
+  <p>128GB – ₦230,000<br>256GB – ₦280,000</p>
+  <label>Color:</label>
+  <select id="color-nova11">
+    <option value="Black">Black ⚫</option>
+    <option value="Purple">Purple 🟣</option>
+    <option value="White">White ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-nova11-128" value="1" min="1">
+  <button onclick="addToCart('Huawei Nova 11 128GB', 230000, document.getElementById('color-nova11').value, Number(document.getElementById('qty-nova11-128').value))">Add 128GB</button>
+  <input type="number" id="qty-nova11-256" value="1" min="1">
+  <button onclick="addToCart('Huawei Nova 11 256GB', 280000, document.getElementById('color-nova11').value, Number(document.getElementById('qty-nova11-256').value))">Add 256GB</button>
+</div>
+
+<!-- Huawei Y9a -->
+<div class="product-card">
+  <img src="images/phones/huawei-y9a.png" alt="Huawei Y9a" width="150">
+  <h3>Huawei Y9a</h3>
+  <p>128GB – ₦150,000</p>
+  <label>Color:</label>
+  <select id="color-y9a">
+    <option value="Black">Black ⚫</option>
+    <option value="Silver">Silver ⚪</option>
+  </select><br>
+  <label>Quantity:</label>
+  <input type="number" id="qty-y9a" value="1" min="1">
+  <button onclick="addToCart('Huawei Y9a 128GB', 150000, document.getElementById('color-y9a').value, Number(document.getElementById('qty-y9a').value))">Add to Cart</button>
+</div>
+
+<hr>
+
+<!-- CART -->
+<section id="cart">
+  <h2>🛒 Your Cart</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+  <a href="checkout.html">Checkout</a>
+</section>
+
+<hr>
+
+<!-- NAVIGATION -->
+<div>
+  <a href="index.html">Home</a> |
+  <a href="phones.html">All Phones</a> |
+  <a href="https://wa.me/2348162754991" target="_blank">Chat on WhatsApp</a>
+</div>
+
+<script src="cart.js"></script>
+<script>
+const toggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light") {
+  document.body.classList.add("light");
+  toggle.textContent = "☀️";
+}
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  const isLight = document.body.classList.contains("light");
+  toggle.textContent = isLight ? "☀️" : "🌙";
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+});
+
+window.addToCart = function(name, price, color, qty) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === `${name} (${color})`);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ name: `${name} (${color})`, price, qty });
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${name} (${color}) x${qty} added to cart!`);
+  renderCart();
+};
+
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    cartList.innerHTML += `<li>${item.name} – ₦${item.price.toLocaleString()} x${item.qty} 
+      <button onclick="updateQty(${index}, 1)">+</button>
+      <button onclick="updateQty(${index}, -1)">-</button>
+      <button onclick="removeItem(${index})">Remove</button>
+    </li>`;
+  });
+  cartTotal.textContent = `₦${total.toLocaleString()}`;
+}
+
+function updateQty(index, change) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  if (select.value) window.location.href = select.value;
+}
+</script>
+<footer>
+    <p>&copy; 2025 Ugobest Phone Plug. All rights reserved.</p>
+  </footer>
+</body>
+</html>
